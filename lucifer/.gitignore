@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+skills/video-creation/scripts/pylib/
+.lucifer_cache/
