@@ -855,6 +855,8 @@ def analyze_numpy(path, bpm_hint=None, bpm_min=60.0, bpm_max=180.0, downbeat_hin
     floors = np.array([0.3, 0.3, 0.3, 0.02] + [0.03] * len(grp))
     first_full = 1 if bars[0]["pickup"] else 0
     cuts = _segment_sections(Fm, floors, first_full)
+    while cuts and nb - cuts[-1] <= 2:  # a reverb tail or the last hit ringing out is not a section
+        cuts.pop()
     for b in bars:
         b.pop("_shape", None)
     edges = [0] + cuts + [nb]
